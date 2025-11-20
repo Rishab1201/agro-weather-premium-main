@@ -1,0 +1,60 @@
+import React, { useState } from 'react';
+
+const AnalyticalReportForm = () => {
+  const [area, setArea] = useState('');
+  const [water, setWater] = useState('');
+  const [weather, setWeather] = useState('');
+  const [report, setReport] = useState(null);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    let recommendedCrop = 'Wheat';
+    if (weather === 'Rainy' && water === 'High') recommendedCrop = 'Rice';
+    if (area < 2) recommendedCrop = 'Vegetables';
+    setReport({
+      crop: recommendedCrop,
+      advice: `Based on your inputs, ${recommendedCrop} is recommended.`,
+    });
+  };
+
+  return (
+    <div style={{ maxWidth: 500, margin: '40px auto', padding: 20, background: '#e6f7ff', borderRadius: 10 }}>
+      <form onSubmit={handleSubmit}>
+        <label>
+          Area of Land (acres):<br/>
+          <input type="number" value={area} onChange={e => setArea(e.target.value)} required />
+        </label>
+        <br /><br />
+        <label>
+          Water Resources:<br/>
+          <select value={water} onChange={e => setWater(e.target.value)} required>
+            <option value="">Select</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+        </label>
+        <br /><br />
+        <label>
+          Weather Conditions:<br/>
+          <select value={weather} onChange={e => setWeather(e.target.value)} required>
+            <option value="">Select</option>
+            <option value="Dry">Dry</option>
+            <option value="Rainy">Rainy</option>
+            <option value="Humid">Humid</option>
+          </select>
+        </label>
+        <br /><br />
+        <button type="submit">Get Report</button>
+      </form>
+      {report && (
+        <div style={{ marginTop: 30, padding: 15, background: '#fff', borderRadius: 8 }}>
+          <h3>Analytical Report</h3>
+          <p>{report.advice}</p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default AnalyticalReportForm;
